@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="stock_kpi_analytics.Dashboard">
+        <div class="skpi-dashboard">
+
+            <div class="skpi-toolbar">
+                <select class="skpi-select" t-on-change="onWarehouseChange">
+                    <option value="">Tous les entrepôts</option>
+                    <t t-foreach="state.warehouses" t-as="wh" t-key="wh.id">
+                        <option t-att-value="wh.id"><t t-esc="wh.name"/></option>
+                    </t>
+                </select>
+                <select class="skpi-select" t-on-change="onCategoryChange">
+                    <option value="">Toutes les catégories</option>
+                    <t t-foreach="state.categories" t-as="cat" t-key="cat.id">
+                        <option t-att-value="cat.id"><t t-esc="cat.display_name"/></option>
+                    </t>
+                </select>
+                <button class="skpi-btn-export" t-on-click="onExportExcel">
+                    <i class="fa fa-file-excel-o"/> Exporter Excel
+                </button>
+                <button class="skpi-btn-print" t-on-click="openReportWizard">
+                    <i class="fa fa-print"/> Rapport PDF
+                </button>
+                <button class="skpi-btn-refresh" t-on-click="onRefresh">
+                    <i class="fa fa-refresh"/> Actualiser
+                </button>
+            </div>
+
+            <div t-if="state.loading" class="skpi-loading">
+                <i class="fa fa-spin fa-spinner"/> Chargement des données...
+            </div>
+
+            <t t-if="!state.loading">
+                <div class="skpi-kpi-grid">
+                    <KpiCard label="'Valeur du stock'"
+                             value="this.formatNumber(state.kpi.total_value)"
+                             sub="state.kpi.currency_symbol"
+                             variant="'blue'"/>
+                    <KpiCard label="'Articles en stock'"
+                             value="this.formatNumber(state.kpi.total_articles)"
+                             sub="'références'"
+                             variant="'blue'"/>
+                    <KpiCard label="'Articles en rupture'"
+                             value="this.formatNumber(state.kpi.rupture_count)"
+                             sub="'références'"
+                             variant="'red'"/>
+                    <KpiCard label="'Surstocks'"
+                             value="this.formatNumber(state.kpi.surstock_count)"
+                             sub="'références'"
+                             variant="'orange'"/>
+                </div>
+
+                <div class="skpi-bottom-grid">
+                    <div class="skpi-card skpi-chart-card">
+                        <div class="skpi-card-title">
+                            <i class="fa fa-bar-chart"/> Répartition de la valeur par catégorie
+                        </div>
+                        <div t-if="!state.breakdown.length" class="skpi-empty">
+                            Aucune donnée disponible pour ces filtres.
+                        </div>
+                        <div t-if="state.breakdown.length" class="skpi-bar-chart">
+                            <t t-foreach="state.breakdown" t-as="b" t-key="b.category">
+                                <div class="skpi-bar-wrap">
+                                    <div class="skpi-bar"
+                                         t-attf-style="height: {{barHeight(b.value)}}%; background: {{ ['#185FA5','#3B6D11','#993C1D','#714B67','#BA7517'][b_index % 5] }};">
+                                        <span class="skpi-bar-label"><t t-esc="formatNumber(b.value)"/></span>
+                                    </div>
+                                    <div class="skpi-bar-cat"><t t-esc="b.category"/></div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <AlertsPanel ruptures="state.alerts.ruptures"
+                                 surstocks="state.alerts.surstocks"
+                                 onOrderRuptures="() => this.onOrderRuptures()"
+                                 onManageSurstocks="() => this.onManageSurstocks()"/>
+                </div>
+            </t>
+        </div>
+    </t>
+
+</templates>

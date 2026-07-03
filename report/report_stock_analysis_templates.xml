@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_stock_analysis_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="wizard_doc">
+                <t t-set="data" t-value="report_data[wizard_doc.id]"/>
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <style>
+                            .skpi-page { font-family: Helvetica Neue, Helvetica, Arial, sans-serif; color: #333; font-size: 12px; }
+                            .skpi-header { border-bottom: 3px solid #714B67; padding-bottom: 12px; margin-bottom: 20px; }
+                            .skpi-title { color: #714B67; font-size: 20px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+                            .skpi-subtitle { font-size: 11px; color: #666; margin-top: 3px; }
+                            .skpi-meta { text-align: right; font-size: 11px; color: #444; line-height: 1.6; }
+                            .skpi-filters { background: #f8f9fa; border-left: 4px solid #714B67; padding: 10px 14px; margin-bottom: 20px; font-size: 11px; color: #555; }
+                            .skpi-kpi-table { width: 100%; margin-bottom: 22px; border-collapse: separate; border-spacing: 8px 0; }
+                            .skpi-kpi-cell { background: #fafbfc; border: 1px solid #e5e7eb; border-radius: 6px; padding: 12px; text-align: center; width: 33%; }
+                            .skpi-kpi-label { font-size: 9px; text-transform: uppercase; color: #666; font-weight: 600; letter-spacing: 0.4px; margin-bottom: 5px; }
+                            .skpi-kpi-value { font-size: 16px; font-weight: bold; }
+                            .skpi-val { color: #185FA5; border-top: 3px solid #185FA5; }
+                            .skpi-rup { color: #A32D2D; border-top: 3px solid #A32D2D; }
+                            .skpi-sur { color: #BA7517; border-top: 3px solid #BA7517; }
+                            .skpi-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+                            .skpi-table th { background: #714B67; color: #fff; font-weight: bold; text-align: left; padding: 8px 6px; }
+                            .skpi-table td { padding: 7px 6px; border-bottom: 1px solid #e5e7eb; }
+                            .skpi-text-end { text-align: right; }
+                            .skpi-text-center { text-align: center; }
+                            .skpi-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 9px; font-weight: bold; text-transform: uppercase; }
+                            .skpi-badge-rupture { background: #FCEBEB; color: #A32D2D; }
+                            .skpi-badge-surstock { background: #FAEEDA; color: #854F0B; }
+                            .skpi-badge-ok { background: #E1F5EE; color: #0F6E56; }
+                            .skpi-total-row { background: #f8f9fa; font-weight: bold; border-top: 2px solid #714B67; border-bottom: 2px solid #714B67; }
+                            .skpi-footer { margin-top: 24px; display: flex; justify-content: space-between; font-size: 9px; color: #888; border-top: 1px solid #e5e7eb; padding-top: 10px; }
+                        </style>
+
+                        <div class="skpi-page">
+                            <table style="width:100%;" class="skpi-header">
+                                <tr>
+                                    <td>
+                                        <div class="skpi-title">Rapport d'Analyse d'Inventaire</div>
+                                        <div class="skpi-subtitle">Module d'optimisation et suivi des KPI de stock</div>
+                                    </td>
+                                    <td class="skpi-meta">
+                                        <div><strong>Date d'extraction :</strong> <span t-esc="wizard_doc.date_analysis"/></div>
+                                        <div><strong>Gestionnaire :</strong> <span t-esc="env.user.name"/></div>
+                                        <div><strong>Statut :</strong> Officiel</div>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <div class="skpi-filters">
+                                <strong>Critères d'extraction :</strong>
+                                Entrepôt :
+                                <span t-esc="wizard_doc.warehouse_id.name or 'Tous les entrepôts'"/>
+                                &#160;|&#160; Catégorie :
+                                <span t-esc="wizard_doc.category_id.display_name or 'Toutes les familles d\'articles'"/>
+                            </div>
+
+                            <table class="skpi-kpi-table">
+                                <tr>
+                                    <td class="skpi-kpi-cell skpi-val">
+                                        <div class="skpi-kpi-label">Valeur Totale Stock</div>
+                                        <div class="skpi-kpi-value">
+                                            <span t-esc="'{:,.0f}'.format(data['kpi']['total_value']).replace(',', ' ')"/>
+                                            <span t-esc="data['kpi']['currency_symbol']"/>
+                                        </div>
+                                    </td>
+                                    <td class="skpi-kpi-cell skpi-rup">
+                                        <div class="skpi-kpi-label">Articles en Rupture</div>
+                                        <div class="skpi-kpi-value">
+                                            <span t-esc="data['kpi']['rupture_count']"/> Références
+                                        </div>
+                                    </td>
+                                    <td class="skpi-kpi-cell skpi-sur">
+                                        <div class="skpi-kpi-label">Articles en Surstock</div>
+                                        <div class="skpi-kpi-value">
+                                            <span t-esc="data['kpi']['surstock_count']"/> Références
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <table class="skpi-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:14%;">Code Réf</th>
+                                        <th style="width:28%;">Article</th>
+                                        <th style="width:15%;">Catégorie</th>
+                                        <th class="skpi-text-end" style="width:12%;">Stock Dispo</th>
+                                        <th class="skpi-text-end" style="width:13%;">Prix d'Achat</th>
+                                        <th class="skpi-text-end" style="width:13%;">Valeur Stock</th>
+                                        <th class="skpi-text-center" style="width:15%;">Statut</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="data['lines']" t-as="line">
+                                        <td t-esc="line['default_code']"/>
+                                        <td><strong t-esc="line['name']"/></td>
+                                        <td t-esc="line['category']"/>
+                                        <td class="skpi-text-end" t-esc="'%.0f' % line['qty']"/>
+                                        <td class="skpi-text-end" t-esc="'{:,.0f}'.format(line['cost']).replace(',', ' ')"/>
+                                        <td class="skpi-text-end" t-esc="'{:,.0f}'.format(line['value']).replace(',', ' ')"/>
+                                        <td class="skpi-text-center">
+                                            <span t-if="line['status'] == 'rupture'" class="skpi-badge skpi-badge-rupture">Rupture</span>
+                                            <span t-if="line['status'] == 'surstock'" class="skpi-badge skpi-badge-surstock">Surstock</span>
+                                            <span t-if="line['status'] == 'ok'" class="skpi-badge skpi-badge-ok">OK</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="skpi-total-row">
+                                        <td>TOTAL</td>
+                                        <td/>
+                                        <td/>
+                                        <td class="skpi-text-end" t-esc="'%.0f' % data['total_qty']"/>
+                                        <td/>
+                                        <td class="skpi-text-end" t-esc="'{:,.0f}'.format(data['total_value']).replace(',', ' ')"/>
+                                        <td/>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="skpi-footer">
+                                <div>Document généré via Odoo • Confidentiel</div>
+                                <div>Page <span class="page"/> sur <span class="topage"/></div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

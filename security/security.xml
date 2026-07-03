@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Pas de nouveau groupe de sécurité : on s'aligne sur les groupes
+        natifs stock.group_stock_user / stock.group_stock_manager pour
+        rester cohérent avec le reste du module Inventaire.
+        Ce fichier reste comme point d'extension si des règles d'accès
+        spécifiques (multi-société, multi-entrepôt restreint...) sont
+        nécessaires plus tard.
+    -->
+
+    <record id="stock_kpi_multi_company_rule" model="ir.rule">
+        <field name="name">Stock KPI Dashboard: multi-company</field>
+        <field name="model_id" ref="model_stock_report_wizard"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+</odoo>

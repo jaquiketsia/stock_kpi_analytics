@@ -1,0 +1,164 @@
+# Translation Template for Stock KPI Analytics
+# Copyright (C) Odoo S.A.
+# This file is distributed under the same license as the stock_kpi_analytics module.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-02 00:00+0000\n"
+"PO-Revision-Date: 2026-07-02 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: stock_kpi_analytics
+#: model:ir.actions.client,name:stock_kpi_analytics.action_stock_kpi_dashboard
+#: model:ir.ui.menu,name:stock_kpi_analytics.menu_stock_kpi_dashboard
+msgid "Tableau de bord KPI"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#: model:ir.actions.act_window,name:stock_kpi_analytics.action_stock_report_wizard
+#: model:ir.ui.menu,name:stock_kpi_analytics.menu_stock_kpi_report_wizard
+msgid "Rapport d'état du stock"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#: model:ir.actions.report,name:stock_kpi_analytics.action_report_stock_analysis
+msgid "Rapport d'analyse d'inventaire"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#: model:ir.model.fields,field_description:stock_kpi_analytics.field_stock_report_wizard__date_analysis
+msgid "Date d'analyse"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#: model:ir.model.fields,field_description:stock_kpi_analytics.field_stock_report_wizard__warehouse_id
+msgid "Entrepôt"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#: model:ir.model.fields,field_description:stock_kpi_analytics.field_stock_report_wizard__category_id
+msgid "Catégorie"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#: model_terms:ir.ui.view,arch_db:stock_kpi_analytics.view_stock_report_wizard_form
+msgid "Générer Excel"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#: model_terms:ir.ui.view,arch_db:stock_kpi_analytics.view_stock_report_wizard_form
+msgid "Imprimer le PDF"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#: model_terms:ir.ui.view,arch_db:stock_kpi_analytics.view_stock_report_wizard_form
+msgid "Annuler"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#: model:ir.model.fields,field_description:stock_kpi_analytics.field_res_company__stock_kpi_default_surstock_threshold
+#: model:ir.model.fields,field_description:stock_kpi_analytics.field_res_config_settings__stock_kpi_default_surstock_threshold
+msgid "Seuil de surstock par défaut"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#: model:ir.model.fields,field_description:stock_kpi_analytics.field_res_company__stock_kpi_alert_user_id
+#: model:ir.model.fields,field_description:stock_kpi_analytics.field_res_config_settings__stock_kpi_alert_user_id
+msgid "Responsable des alertes de stock"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#. odoo-javascript
+#: code:addons/stock_kpi_analytics/static/src/dashboard/stock_kpi_dashboard.xml:0
+msgid "Tous les entrepôts"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#. odoo-javascript
+#: code:addons/stock_kpi_analytics/static/src/dashboard/stock_kpi_dashboard.xml:0
+msgid "Toutes les catégories"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#. odoo-javascript
+#: code:addons/stock_kpi_analytics/static/src/dashboard/stock_kpi_dashboard.xml:0
+msgid "Exporter Excel"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#. odoo-javascript
+#: code:addons/stock_kpi_analytics/static/src/dashboard/stock_kpi_dashboard.xml:0
+msgid "Rapport PDF"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#. odoo-javascript
+#: code:addons/stock_kpi_analytics/static/src/dashboard/stock_kpi_dashboard.xml:0
+msgid "Actualiser"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#. odoo-javascript
+#: code:addons/stock_kpi_analytics/static/src/dashboard/stock_kpi_dashboard.xml:0
+msgid "Valeur du stock"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#. odoo-javascript
+#: code:addons/stock_kpi_analytics/static/src/dashboard/stock_kpi_dashboard.xml:0
+msgid "Articles en stock"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#. odoo-javascript
+#: code:addons/stock_kpi_analytics/static/src/dashboard/stock_kpi_dashboard.xml:0
+msgid "Articles en rupture"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#. odoo-javascript
+#: code:addons/stock_kpi_analytics/static/src/dashboard/stock_kpi_dashboard.xml:0
+msgid "Surstocks"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#. odoo-javascript
+#: code:addons/stock_kpi_analytics/static/src/dashboard/stock_kpi_dashboard.xml:0
+msgid "Répartition de la valeur par catégorie"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#. odoo-javascript
+#: code:addons/stock_kpi_analytics/static/src/components/alerts_panel/alerts_panel.xml:0
+msgid "Criticité & alertes des stocks"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#. odoo-javascript
+#: code:addons/stock_kpi_analytics/static/src/components/alerts_panel/alerts_panel.xml:0
+msgid "Ruptures"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#. odoo-javascript
+#: code:addons/stock_kpi_analytics/static/src/components/alerts_panel/alerts_panel.xml:0
+msgid "Commander les articles"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#. odoo-javascript
+#: code:addons/stock_kpi_analytics/static/src/components/alerts_panel/alerts_panel.xml:0
+msgid "Gérer les surstocks"
+msgstr ""
+
+#. module: stock_kpi_analytics
+#: code:addons/stock_kpi_analytics/models/stock_kpi_alert.py:0
+msgid "Alerte stock : ruptures et surstocks détectés"
+msgstr ""

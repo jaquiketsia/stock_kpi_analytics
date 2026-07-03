@@ -1,0 +1,162 @@
+.skpi-dashboard {
+    padding: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    .skpi-toolbar {
+        background: #f3f4f6;
+        border: 0.5px solid #e5e7eb;
+        border-radius: 6px;
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+    }
+
+    .skpi-select {
+        font-size: 12px;
+        padding: 5px 10px;
+        border-radius: 4px;
+        border: 0.5px solid #ccc;
+        background: white;
+        color: #333;
+        cursor: pointer;
+    }
+
+    .skpi-btn-export,
+    .skpi-btn-print,
+    .skpi-btn-refresh {
+        font-size: 12px;
+        padding: 5px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-weight: 500;
+        border: 0.5px solid transparent;
+    }
+
+    .skpi-btn-export {
+        border-color: #0F6E56;
+        background: #E1F5EE;
+        color: #0F6E56;
+        font-weight: bold;
+        margin-left: auto;
+    }
+
+    .skpi-btn-print {
+        border-color: #714B67;
+        background: #F1E9EF;
+        color: #714B67;
+    }
+
+    .skpi-btn-refresh {
+        border-color: #185FA5;
+        background: #E6F1FB;
+        color: #185FA5;
+    }
+
+    .skpi-loading {
+        padding: 40px;
+        text-align: center;
+        color: #888;
+        font-size: 13px;
+    }
+
+    .skpi-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    @media (max-width: 992px) {
+        .skpi-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .skpi-bottom-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    @media (max-width: 992px) {
+        .skpi-bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    .skpi-card {
+        background: white;
+        border: 0.5px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 14px 16px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .skpi-card-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .skpi-bar-chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 20px;
+        height: 150px;
+        padding-bottom: 28px;
+    }
+
+    .skpi-bar-wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+        justify-content: flex-end;
+    }
+
+    .skpi-bar {
+        width: 100%;
+        max-width: 60px;
+        border-radius: 4px 4px 0 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        position: relative;
+        transition: transform 0.2s;
+        min-height: 4px;
+
+        &:hover { transform: scaleY(1.03); }
+    }
+
+    .skpi-bar-label {
+        font-size: 10px;
+        font-weight: bold;
+        color: white;
+        padding-top: 5px;
+        white-space: nowrap;
+    }
+
+    .skpi-bar-cat {
+        font-size: 11px;
+        color: #555;
+        margin-top: 6px;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    .skpi-empty {
+        font-size: 12px;
+        color: #888;
+        padding: 20px 0;
+        text-align: center;
+    }
+}

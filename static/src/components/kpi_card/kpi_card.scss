@@ -1,0 +1,56 @@
+.skpi-card {
+    background: white;
+    border: 0.5px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+    .skpi-accent-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .skpi-label {
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #666;
+        margin-bottom: 6px;
+    }
+
+    .skpi-value {
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .skpi-sub {
+        font-size: 11px;
+        margin-top: 3px;
+        font-weight: bold;
+    }
+
+    &.skpi-card-blue {
+        .skpi-accent-bar { background: #185FA5; }
+        .skpi-value, .skpi-sub { color: #185FA5; }
+    }
+    &.skpi-card-red {
+        .skpi-accent-bar { background: #A32D2D; }
+        .skpi-value, .skpi-sub { color: #A32D2D; }
+    }
+    &.skpi-card-orange {
+        .skpi-accent-bar { background: #BA7517; }
+        .skpi-value, .skpi-sub { color: #BA7517; }
+    }
+    &.skpi-card-green {
+        .skpi-accent-bar { background: #0F6E56; }
+        .skpi-value, .skpi-sub { color: #0F6E56; }
+    }
+}

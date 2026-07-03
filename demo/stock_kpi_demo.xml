@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Seuil de surstock par défaut pour la démo -->
+    <function model="res.company" name="write">
+        <value model="res.company" eval="[ref('base.main_company')]"/>
+        <value eval="{'stock_kpi_default_surstock_threshold': 100.0}"/>
+    </function>
+
+    <!-- Catégories de démonstration -->
+    <record id="demo_categ_parfums" model="product.category">
+        <field name="name">Parfums / Luxe</field>
+    </record>
+    <record id="demo_categ_bijoux" model="product.category">
+        <field name="name">Bijoux</field>
+    </record>
+
+    <!-- Produits de démonstration -->
+    <record id="demo_product_parfum_royal_or" model="product.product">
+        <field name="name">Parfum Royal Or</field>
+        <field name="type">product</field>
+        <field name="categ_id" ref="demo_categ_parfums"/>
+        <field name="standard_price">25000</field>
+        <field name="default_code">REF-PARF01</field>
+    </record>
+
+    <record id="demo_product_collier_kb" model="product.product">
+        <field name="name">Collier KB Argent</field>
+        <field name="type">product</field>
+        <field name="categ_id" ref="demo_categ_bijoux"/>
+        <field name="standard_price">15000</field>
+        <field name="default_code">REF-BIJ05</field>
+    </record>
+
+    <record id="demo_product_montre_chrono" model="product.product">
+        <field name="name">Montre Chrono Gold</field>
+        <field name="type">product</field>
+        <field name="categ_id" ref="demo_categ_bijoux"/>
+        <field name="standard_price">50000</field>
+        <field name="default_code">REF-CHRO9</field>
+    </record>
+
+    <!--
+        Quantités de stock : on crée directement des stock.quant en
+        s'appuyant sur l'emplacement de stock standard livré par le module
+        'stock' (stock.stock_location_stock), présent dans toute base Odoo.
+        demo_product_parfum_royal_or reste volontairement sans quant :
+        illustre le cas de rupture (qty = 0).
+    -->
+    <record id="demo_quant_collier_kb" model="stock.quant">
+        <field name="product_id" ref="demo_product_collier_kb"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="quantity">45</field>
+    </record>
+
+    <record id="demo_quant_montre_chrono" model="stock.quant">
+        <field name="product_id" ref="demo_product_montre_chrono"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="quantity">120</field>
+    </record>
+
+    <!-- Règle de réapprovisionnement pour illustrer un seuil personnalisé -->
+    <record id="demo_orderpoint_montre" model="stock.warehouse.orderpoint">
+        <field name="name">Seuil Montre Chrono Gold</field>
+        <field name="product_id" ref="demo_product_montre_chrono"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="product_min_qty">10</field>
+        <field name="product_max_qty">30</field>
+    </record>
+
+</odoo>

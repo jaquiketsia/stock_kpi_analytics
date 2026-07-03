@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="stock_kpi_analytics.KpiCard">
+        <div t-attf-class="skpi-card skpi-card-{{props.variant}}">
+            <div class="skpi-accent-bar"/>
+            <div class="skpi-label"><t t-esc="props.label"/></div>
+            <div class="skpi-value"><t t-esc="props.value"/></div>
+            <div class="skpi-sub" t-if="props.sub"><t t-esc="props.sub"/></div>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- La vue formulaire de votre prototype -->
+    <record id="view_stock_report_wizard_form_clean" model="ir.ui.view">
+        <field name="name">stock.report.wizard.form.clean</field>
+        <field name="model">stock.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Générer le rapport d'état du stock">
+                <p class="text-muted">
+                    Sélectionnez les filtres pour extraire ou exporter vos données d'inventaire.
+                </p>
+                <group>
+                    <field name="date_analysis"/>
+                    <field name="warehouse_id" options="{'no_create': True}"/>
+                    <field name="category_id" options="{'no_create': True}"/>
+                    <field name="company_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button string="Générer Excel" type="object"
+                            name="action_export_excel"
+                            class="btn-secondary"
+                            icon="fa-file-excel-o"/>
+                    <button string="Imprimer le PDF" type="object"
+                            name="action_print_pdf"
+                            class="btn-primary"
+                            icon="fa-print"/>
+                    <button string="Annuler" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- L'action qui appelle la vue -->
+    <record id="action_stock_report_wizard" model="ir.actions.act_window">
+        <field name="name">Rapport d'état du stock</field>
+        <field name="res_model">stock.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <!-- On force l'utilisation stricte de la vue ci-dessus -->
+        <field name="view_id" ref="view_stock_report_wizard_form_clean"/>
+    </record>
+
+</odoo>

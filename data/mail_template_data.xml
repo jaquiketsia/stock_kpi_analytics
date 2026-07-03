@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mail_template_stock_kpi_alert" model="mail.template">
+        <field name="name">Stock KPI Analytics: Alerte rupture / surstock</field>
+        <field name="model_id" ref="stock.model_stock_warehouse"/>
+        <field name="subject">⚠️ Alerte Stock — Ruptures et Surstocks détectés</field>
+        <field name="email_from">{{ user.email_formatted }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+            <div style="font-family: Helvetica, Arial, sans-serif; font-size: 13px; color: #333; max-width: 640px;">
+                <div style="background: #714B67; color: white; padding: 14px 18px; border-radius: 6px 6px 0 0;">
+                    <strong style="font-size: 15px;">Alerte automatique de stock</strong>
+                </div>
+                <div style="border: 1px solid #e5e7eb; border-top: none; padding: 18px; border-radius: 0 0 6px 6px;">
+                    <p>Bonjour,</p>
+                    <p>La vérification automatique du stock a détecté les anomalies suivantes :</p>
+
+                    <t t-if="ctx.get('stock_kpi_ruptures')">
+                        <p style="color:#A32D2D; font-weight:bold; margin-bottom:4px;">
+                            🔴 <t t-esc="len(ctx['stock_kpi_ruptures'])"/> article(s) en rupture de stock
+                        </p>
+                        <ul style="margin-top:0;">
+                            <t t-foreach="ctx['stock_kpi_ruptures'][:10]" t-as="line">
+                                <li><t t-esc="line['name']"/> — Stock : <t t-esc="line['qty']"/></li>
+                            </t>
+                        </ul>
+                    </t>
+
+                    <t t-if="ctx.get('stock_kpi_surstocks')">
+                        <p style="color:#BA7517; font-weight:bold; margin-bottom:4px;">
+                            🟡 <t t-esc="len(ctx['stock_kpi_surstocks'])"/> article(s) en surstock
+                        </p>
+                        <ul style="margin-top:0;">
+                            <t t-foreach="ctx['stock_kpi_surstocks'][:10]" t-as="line">
+                                <li><t t-esc="line['name']"/> — Quantité : <t t-esc="line['qty']"/></li>
+                            </t>
+                        </ul>
+                    </t>
+
+                    <p style="margin-top: 18px;">
+                        Rendez-vous dans <strong>Inventaire &gt; Analyse &gt; Tableau de bord KPI</strong>
+                        pour plus de détails.
+                    </p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+</odoo>

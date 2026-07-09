@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_warehouse_form_inherit_kpi" model="ir.ui.view">
+        <field name="name">stock.warehouse.form.inherit.kpi</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="stock_kpi_rupture_threshold"/>
+                <field name="stock_kpi_surstock_threshold"/>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Seuils KPI par Catégorie" name="kpi_category_thresholds">
+                    <field name="stock_kpi_category_threshold_ids" mode="list">
+                        <list editable="bottom">
+                            <field name="category_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="stock_kpi_rupture_threshold" string="Seuil Rupture (Catégorie)"/>
+                            <field name="stock_kpi_surstock_threshold" string="Seuil Surstock (Catégorie)"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

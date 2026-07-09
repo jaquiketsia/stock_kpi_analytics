@@ -7,6 +7,9 @@
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
                 <block title="Stock KPI Analytics" id="stock_kpi_analytics_setting_container">
+                    <setting string="Seuil de rupture par défaut">
+                        <field name="stock_kpi_default_rupture_threshold"/>
+                    </setting>
                     <setting string="Seuil de surstock par défaut">
                         <field name="stock_kpi_default_surstock_threshold"/>
                     </setting>

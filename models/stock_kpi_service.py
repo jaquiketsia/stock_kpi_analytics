@@ -31,28 +31,77 @@ class StockKpiService(models.AbstractModel):
             domain.append(('product_id.categ_id', 'child_of', category_id))
         return domain
 
-    def _get_surstock_threshold(self, product):
-        """Seuil de surstock d'un produit : priorité aux règles de
-        réapprovisionnement (orderpoint), sinon seuil global configurable
-        depuis les Réglages (res.company)."""
-        orderpoint = self.env['stock.warehouse.orderpoint'].sudo().search(
-            [('product_id', '=', product.id)], limit=1)
-        if orderpoint and orderpoint.product_max_qty:
-            return orderpoint.product_max_qty
+    def _get_surstock_threshold(self, product, warehouse_id=False):
+        """Seuil de surstock d'un produit (Logique en cascade à 4 niveaux) :
+        1. Priorité absolue : Règle spécifique (orderpoint) pour ce Produit dans cet Entrepôt.
+        2. Niveau Catégorie : Seuil spécifique pour la Catégorie du produit dans cet Entrepôt.
+        3. Niveau Entrepôt : Seuil générique configuré sur la fiche de cet Entrepôt.
+        4. Règle de repli : Configuration générale de la société (res.company).
+        """
+        if warehouse_id:
+            # Niveau 4 : Spécifique au couple (Produit, Entrepôt)
+            orderpoint = self.env['stock.warehouse.orderpoint'].sudo().search([
+                ('product_id', '=', product.id),
+                ('warehouse_id', '=', warehouse_id)
+            ], limit=1)
+            if orderpoint and orderpoint.product_max_qty:
+                return orderpoint.product_max_qty
+
+            # NOUVEAU Niveau 3 : Spécifique au couple (Catégorie du produit, Entrepôt)
+            if product.categ_id:
+                cat_threshold = self.env['stock.kpi.category.threshold'].sudo().search([
+                    ('warehouse_id', '=', warehouse_id),
+                    ('category_id', '=', product.categ_id.id)
+                ], limit=1)
+                if cat_threshold and cat_threshold.stock_kpi_surstock_threshold > 0.0:
+                    return cat_threshold.stock_kpi_surstock_threshold
+
+            # Niveau 2 : Seuil générique de l'entrepôt courant
+            warehouse = self.env['stock.warehouse'].browse(warehouse_id)
+            if hasattr(warehouse, 'stock_kpi_surstock_threshold') and warehouse.stock_kpi_surstock_threshold > 0.0:
+                return warehouse.stock_kpi_surstock_threshold
+
+        # Niveau 1 : Retour à la configuration générale de l'entreprise
         return self.env.company.stock_kpi_default_surstock_threshold or 0.0
 
-    def _get_rupture_threshold(self, product):
-        orderpoint = self.env['stock.warehouse.orderpoint'].sudo().search(
-            [('product_id', '=', product.id)], limit=1)
-        if orderpoint:
-            return orderpoint.product_min_qty
-        return 0.0
+    def _get_rupture_threshold(self, product, warehouse_id=False):
+        """Seuil de rupture d'un produit (Logique en cascade à 4 niveaux) :
+        1. Priorité absolue : Règle spécifique (orderpoint) pour ce Produit dans cet Entrepôt.
+        2. Niveau Catégorie : Seuil spécifique pour la Catégorie du produit dans cet Entrepôt.
+        3. Niveau Entrepôt : Seuil générique configuré sur la fiche de cet Entrepôt.
+        4. Règle de repli : Configuration générale de la société (res.company).
+        """
+        if warehouse_id:
+            # Niveau 4 : Spécifique au couple (Produit, Entrepôt)
+            orderpoint = self.env['stock.warehouse.orderpoint'].sudo().search([
+                ('product_id', '=', product.id),
+                ('warehouse_id', '=', warehouse_id)
+            ], limit=1)
+            if orderpoint:
+                return orderpoint.product_min_qty
 
-    def _get_product_status(self, product, qty_on_hand):
-        """Retourne 'rupture' / 'surstock' / 'ok' pour un produit donné."""
-        if qty_on_hand <= self._get_rupture_threshold(product):
+            # NOUVEAU Niveau 3 : Spécifique au couple (Catégorie du produit, Entrepôt)
+            if product.categ_id:
+                cat_threshold = self.env['stock.kpi.category.threshold'].sudo().search([
+                    ('warehouse_id', '=', warehouse_id),
+                    ('category_id', '=', product.categ_id.id)
+                ], limit=1)
+                if cat_threshold and cat_threshold.stock_kpi_rupture_threshold > 0.0:
+                    return cat_threshold.stock_kpi_rupture_threshold
+
+            # Niveau 2 : Seuil générique de l'entrepôt courant
+            warehouse = self.env['stock.warehouse'].browse(warehouse_id)
+            if hasattr(warehouse, 'stock_kpi_rupture_threshold') and warehouse.stock_kpi_rupture_threshold > 0.0:
+                return warehouse.stock_kpi_rupture_threshold
+
+        # Niveau 1 : Retour à la configuration générale de l'entreprise
+        return getattr(self.env.company, 'stock_kpi_default_rupture_threshold', 0.0)
+
+    def _get_product_status(self, product, qty_on_hand, warehouse_id=False):
+        """Retourne 'rupture' / 'surstock' / 'ok' pour un produit donné en évaluant la cascade."""
+        if qty_on_hand <= self._get_rupture_threshold(product, warehouse_id):
             return 'rupture'
-        surstock_threshold = self._get_surstock_threshold(product)
+        surstock_threshold = self._get_surstock_threshold(product, warehouse_id)
         if surstock_threshold and qty_on_hand > surstock_threshold:
             return 'surstock'
         return 'ok'
@@ -69,23 +118,34 @@ class StockKpiService(models.AbstractModel):
         domain = self._get_quant_domain(warehouse_id, category_id, company_id)
         quants = self.env['stock.quant'].sudo().search(domain)
 
+        # Structure temporaire pour regrouper les données par produit ET par entrepôt résolu
         product_data = {}
         for quant in quants:
             product = quant.product_id
-            if product.id not in product_data:
-                product_data[product.id] = {
+            # On détermine l'ID de l'entrepôt pour la ligne en cours de traitement
+            current_wh_id = warehouse_id or (quant.warehouse_id.id if quant.warehouse_id else False)
+
+            # La clé composite (product_id, warehouse_id) assure une isolation parfaite du calcul de statut
+            key = (product.id, current_wh_id)
+            if key not in product_data:
+                product_data[key] = {
                     'product': product,
+                    'warehouse_id': current_wh_id,
                     'qty': 0.0,
                 }
-            product_data[product.id]['qty'] += quant.quantity
+            product_data[key]['qty'] += quant.quantity
 
         lines = []
         for data in product_data.values():
             product = data['product']
+            current_wh_id = data['warehouse_id']
             qty = data['qty']
             cost = product.standard_price or 0.0
             value = float_round(qty * cost, precision_digits=2)
-            status = self._get_product_status(product, qty)
+
+            # Évaluation précise du statut selon l'entrepôt lié
+            status = self._get_product_status(product, qty, current_wh_id)
+
             lines.append({
                 'product_id': product.id,
                 'default_code': product.default_code or '',

@@ -2,3 +2,4 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_stock_report_wizard_user,stock.report.wizard.user,model_stock_report_wizard,stock.group_stock_user,1,1,1,1
 access_stock_kpi_service_user,stock.kpi.service.user,model_stock_kpi_service,stock.group_stock_user,1,0,0,0
 access_stock_kpi_alert_user,stock.kpi.alert.user,model_stock_kpi_alert,stock.group_stock_user,1,0,0,0
+access_stock_kpi_category_threshold_user,stock.kpi.category.threshold.user,model_stock_kpi_category_threshold,stock.group_stock_user,1,1,1,1

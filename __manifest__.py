@@ -16,7 +16,7 @@ Fonctionnalités
 * Rapport PDF (QWeb) filtrable par entrepôt, catégorie et date
 * Export Excel des données de stock
 * Alertes automatiques (activité + email) sur ruptures et surstocks
-* Seuils configurables depuis les Réglages
+* Seuils configurables en cascade (Global, par Entrepôt, par Article)
 * Compatible Odoo Community et Enterprise
     """,
     'category': 'Inventory/Inventory',
@@ -32,6 +32,7 @@ Fonctionnalités
         'report/report_stock_analysis_templates.xml',
         'report/report_stock_analysis_actions.xml',
         'views/res_config_settings_views.xml',
+        'views/stock_warehouse_views.xml',  # ◄── Intégration de la vue pour les seuils par dépôt
         'views/stock_kpi_dashboard_views.xml',
     ],
     'demo': [
